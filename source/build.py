@@ -73,3 +73,14 @@ out = tpl.replace('/*__BANK__*/[]', data)
 os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
 open(os.path.join(ROOT, 'dist', 'index.html'), 'w', encoding='utf-8').write(out)
 print(f'wrote dist/index.html ({len(out.encode())/1024:.0f} KiB)')
+# PWA files: copied to dist/ and to the repo root (next to the deployed index.html)
+import shutil
+ver = hashlib.sha1(out.encode()).hexdigest()[:10]
+for dst in (os.path.join(ROOT, 'dist'), os.path.dirname(ROOT)):
+    for f in sorted(os.listdir(os.path.join(ROOT, 'pwa'))):
+        src = os.path.join(ROOT, 'pwa', f)
+        if f == 'sw.js':
+            open(os.path.join(dst, f), 'w', encoding='utf-8').write(open(src, encoding='utf-8').read().replace('__VERSION__', ver))
+        else:
+            shutil.copyfile(src, os.path.join(dst, f))
+print(f'copied pwa/ files to dist/ and repo root (sw version {ver})')

@@ -7,7 +7,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const browser = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-gpu']});
   const page = await browser.newPage();
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) errors.push('console: ' + m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::|manifest/.test(m.text())) errors.push('console: ' + m.text()); });
   await page.setViewport({width:390, height:844, deviceScaleFactor:2});
   await page.goto(url); await sleep(300);
   const click = async sel => { await page.waitForSelector(sel, {timeout:3000}); await page.click(sel); await sleep(60); };

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life in the UK 模擬試</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1b3a73">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LITUK 模擬試">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
@@ -36,7 +44,10 @@
 }
 *{box-sizing:border-box}
 html,body{min-height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--font-body);-webkit-text-size-adjust:100%}
+html{font-size:16px}
+html[data-fs="s"]{font-size:14px}
+html[data-fs="l"]{font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--font-body);-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:var(--font-display);line-height:1.2;margin:0}
 h2{font-size:1.3rem;font-weight:800}
 h3{font-size:1.05rem;font-weight:700}
@@ -98,6 +109,13 @@ button,input{font:inherit;color:inherit}
 .meter i{display:block;height:100%;background:var(--brand);opacity:.45}
 .meter i.m{background:var(--ok);opacity:1}
 .meter i.x{background:var(--accent);opacity:1}
+.legend i.mm{background:var(--ok);border-color:var(--ok)}
+.legend i.mx{background:var(--accent);border-color:var(--accent)}
+.legend i.ms{background:color-mix(in srgb,var(--brand) 45%,var(--line));border-color:transparent}
+.legend i.mu{background:var(--line);border-color:transparent}
+.today{border:2px solid var(--brand)}
+.today .why{margin-top:6px}
+.btn.xl{width:100%;min-height:60px;font-size:1.2rem;margin-top:14px}
 
 .spark{display:block;width:100%;height:auto;margin-top:10px}
 .spark .passline{stroke:var(--ok);stroke-width:1;stroke-dasharray:4 4}
@@ -265,6 +283,8 @@ zh:{
  'mock.title':'模擬試卷', 'mock.desc':'按各章比例隨機抽 24 題，限時 45 分鐘，答對 18 題（75%）合格。抽題不會偏向錯題，用來判斷真實水平。',
  'weak.title':'弱項練習卷', 'weak.desc':'24 題當中約一半來自你答錯過的題目，其餘以未做過的題目為主。同樣限時 45 分鐘。',
  'weak.count':'目前有 {n} 題弱項題目。', 'weak.none':'暫時未有弱項題目，這份試卷會以未做過的題目為主。',
+ 'today.title':'今日練習', 'today.go':'開始今日練習：{m}', 'today.w':'你有 {n} 題弱項題目，先練熟佢哋。', 'today.c':'第 {n} 章「{c}」預計正確率得 {p}%，未夠 80%，係目前最弱嘅一章。', 'today.cNew':'第 {n} 章「{c}」仲未有足夠紀錄，先做呢章。', 'today.m':'冇弱項題目，各章都達 80%，做一份模擬試卷檢查水平。',
+ 'lg.m':'已掌握', 'lg.x':'弱項', 'lg.s':'做過', 'lg.u':'未做過', 'set.fs':'字體大小', 'fs.s':'細', 'fs.m':'中', 'fs.l':'大',
  'chap.title':'分章練習', 'chap.desc':'每次從所選章節抽最多 24 題，不計時，優先抽弱項和未做過的題目。', 'chap.meta':'{n} 題 · 已做 {s} · 已掌握 {m}',
  'fb.label':'對答案方式', 'fb.e':'做完才看結果', 'fb.i':'每題即時對答案', 'start':'開始',
  'trend.title':'模擬試卷成績走勢', 'trend.pass':'虛線為合格線（18 題）。顯示最近 {n} 次模擬試卷。', 'trend.aria':'最近模擬試卷分數：{s}',
@@ -317,6 +337,8 @@ en:{
  'mock.title':'Mock exam', 'mock.desc':'24 questions drawn at random in proportion to each chapter, 45 minutes, 18 correct (75%) to pass. The draw is not tilted towards your mistakes, so it shows your real level.',
  'weak.title':'Weak-spot practice', 'weak.desc':'About half of the 24 questions come from ones you have got wrong; the rest are mostly questions you have not seen yet. Also 45 minutes.',
  'weak.count':'You currently have {n} weak-spot questions.', 'weak.none':'No weak-spot questions yet, so this paper will mostly use questions you have not seen.',
+ 'today.title':'Today\'s practice', 'today.go':'Start today\'s practice: {m}', 'today.w':'You have {n} weak-spot questions. Work on those first.', 'today.c':'Chapter {n} "{c}" is at {p}% expected accuracy, below 80%, and is your weakest chapter.', 'today.cNew':'Chapter {n} "{c}" does not have enough answers yet. Start there.', 'today.m':'No weak spots and every chapter is at 80% or more. Take a mock exam to check your level.',
+ 'lg.m':'Mastered', 'lg.x':'Weak', 'lg.s':'Attempted', 'lg.u':'Not attempted', 'set.fs':'Text size', 'fs.s':'Small', 'fs.m':'Medium', 'fs.l':'Large',
  'chap.title':'Chapter practice', 'chap.desc':'Up to 24 questions from one chapter, untimed, favouring weak spots and questions you have not seen.', 'chap.meta':'{n} questions · {s} attempted · {m} mastered',
  'fb.label':'Feedback', 'fb.e':'Results at the end', 'fb.i':'After each question', 'start':'Start',
  'trend.title':'Mock exam scores', 'trend.pass':'The dashed line is the pass mark (18). Showing the last {n} mock exams.', 'trend.aria':'Recent mock exam scores: {s}',
@@ -343,7 +365,7 @@ en:{
  'm.imp.title':'Import and merge progress?', 'm.imp.body':'The backup has {h} results ({nh} new) and {s} question statistics. Merging never deletes existing records.', 'm.imp.ok':'Merge', 'io.done':'Imported progress has been merged.'
 }};
 
-const S = {view:'home', set:{lang:'zh', zh:true, theme:'auto', fb:{m:'e', w:'i', c:'i'}}, ses:null, res:null, resFilter:'wrong', weakCh:0, sync:'connecting'};
+const S = {view:'home', set:{lang:'zh', zh:true, theme:'auto', fs:'m', fb:{m:'e', w:'i', c:'i'}}, ses:null, res:null, resFilter:'wrong', weakCh:0, sync:'connecting'};
 let P = blank(0);
 const M = {open:false, onOk:null, back:null};
 const app = document.getElementById('app');
@@ -376,6 +398,7 @@ function loadLocal(){
     if (s.lang === 'en' || s.lang === 'zh') S.set.lang = s.lang;
     if (typeof s.zh === 'boolean') S.set.zh = s.zh;
     if (['auto', 'light', 'dark'].includes(s.theme)) S.set.theme = s.theme;
+    if (['s', 'm', 'l'].includes(s.fs)) S.set.fs = s.fs;
     if (s.fb) for (const k of ['m', 'w', 'c']) if (s.fb[k] === 'e' || s.fb[k] === 'i') S.set.fb[k] = s.fb[k];
   }
   const p = store.get(K.prog); if (valid(p)) P = p;
@@ -586,6 +609,22 @@ function trendHTML(){
     m.map((h, i) => '<circle class="' + (h.sc >= 18 ? 'p' : 'f') + '" cx="' + x(i).toFixed(1) + '" cy="' + y(h.sc).toFixed(1) + '" r="3.5"/>').join('') +
     '</svg><p class="muted small">' + esc(t('trend.pass', {n:m.length})) + '</p></section>';
 }
+function todayPick(){
+  const wk = Q.filter(isWeak).length;
+  if (wk) return {kind:'w', ch:0, why:t('today.w', {n:wk})};
+  const A = chapterAnswers(), info = chapterModel(A).info;
+  const low = [1, 2, 3, 4, 5].filter(ch => info[ch].est < TARGET).sort((a, b) => info[a].est - info[b].est || QUOTA[b] - QUOTA[a]);
+  if (low.length) {
+    const ch = low[0], I = info[ch];
+    return {kind:'c', ch, why:I.n ? t('today.c', {n:ch, c:chName(ch), p:pct(I.est)}) : t('today.cNew', {n:ch, c:chName(ch)})};
+  }
+  return {kind:'m', ch:0, why:t('today.m')};
+}
+function todayHTML(){
+  const p = todayPick(), name = t('kind.' + p.kind) + (p.kind === 'c' ? ' · ' + t('res.ch', {n:p.ch}) : '');
+  return '<section class="card today"><h2>' + esc(t('today.title')) + '</h2><p class="why">' + esc(p.why) + '</p>' +
+    '<button class="btn xl" id="start-today" data-act="start" data-kind="' + p.kind + '" data-ch="' + p.ch + '">' + esc(t('today.go', {m:name})) + '</button></section>';
+}
 function vHome(){
   const mocks = P.h.filter(h => h.k === 'm'), last = mocks.slice(-5);
   const avg = last.length ? (last.reduce((s, h) => s + h.sc, 0) / last.length) : null;
@@ -596,6 +635,7 @@ function vHome(){
     h += '<section class="card banner"><h2>' + esc(t('resume.title')) + '</h2><p class="muted">' + esc(t('resume.meta', {kind:kindLabel({k:z.kind, c:z.ch}), a:answered(z), n:z.q.length})) + '</p>' + (z.limit && remaining() <= 0 ? '<p class="small" style="margin-top:6px">' + esc(t('resume.expired')) + '</p>' : '') +
       '<div class="cardfoot"><button class="btn ghost" id="btn-drop" data-act="drop">' + esc(t('resume.drop')) + '</button><button class="btn" id="btn-resume" data-act="resume">' + esc(t('resume.go')) + '</button></div></section>';
   }
+  h += todayHTML();
   h += '<section class="tiles" aria-label="' + esc(t('nav.home')) + '">' +
     '<div class="tile"><b>' + (avg == null ? '–' : (Math.round(avg * 10) / 10) + '<small> / 24</small>') + '</b><span>' + esc(avg == null ? t('tile.avg') + '：' + t('tile.none') : t('tile.avg')) + '</span></div>' +
     '<div class="tile"><b>' + seen + '<small> / ' + Q.length + '</small></b><span>' + esc(t('tile.seen')) + '</span></div>' +
@@ -613,7 +653,7 @@ function vHome(){
       '<small>' + esc(t('chap.meta', {n, s, m})) + '</small></div><button class="btn sm ghost" id="start-ch-' + ch + '" data-act="start" data-kind="c" data-ch="' + ch + '">' + esc(t('start')) + '</button>' +
       '<div class="meter" aria-hidden="true"><i class="m" style="width:' + (100 * m / n) + '%"></i><i class="x" style="width:' + (100 * w / n) + '%"></i><i style="width:' + (100 * Math.max(s - m - w, 0) / n) + '%"></i></div></div>';
   }
-  h += '</div></section>' + footHTML();
+  h += '</div><div class="legend" aria-hidden="true"><span><i class="mm"></i>' + esc(t('lg.m')) + '</span><span><i class="mx"></i>' + esc(t('lg.x')) + '</span><span><i class="ms"></i>' + esc(t('lg.s')) + '</span><span><i class="mu"></i>' + esc(t('lg.u')) + '</span></div></section>' + footHTML();
   return h;
 }
 function footHTML(){ return '<footer class="foot"><p id="sync">' + syncHTML() + '</p><p>' + esc(t('foot.note')) + '</p></footer>'; }
@@ -886,6 +926,7 @@ function vSettings(){
     '<div class="setrow"><span class="lbl" id="lbl-lang">' + esc(t('set.lang')) + '</span>' + radios('lang', S.set.lang, [['zh', '中文'], ['en', 'English']]) + '</div>' +
     '<div class="setrow"><span class="lbl" id="lbl-zh">' + esc(t('set.zh')) + '</span>' + radios('zh', zhOn() ? 1 : 0, [[1, t('set.zhOn')], [0, t('set.zhOff')]]) + '<p class="muted small">' + esc(t('set.zhHint')) + '</p></div>' +
     '<div class="setrow"><span class="lbl" id="lbl-theme">' + esc(t('set.theme')) + '</span>' + radios('theme', S.set.theme, [['auto', t('th.auto')], ['light', t('th.light')], ['dark', t('th.dark')]]) + '</div>' +
+    '<div class="setrow"><span class="lbl" id="lbl-fs">' + esc(t('set.fs')) + '</span>' + radios('fs', S.set.fs || 'm', [['s', t('fs.s')], ['m', t('fs.m')], ['l', t('fs.l')]]) + '</div>' +
     '<div class="setrow"><span class="lbl">' + esc(t('set.sync')) + '</span><p id="sync" style="margin-top:0">' + syncHTML() + '</p></div>' +
     '<div class="setrow"><span class="lbl">' + esc(t('io.title')) + '</span><p class="muted small" style="margin:0 0 10px">' + esc(t('io.hint')) + '</p>' +
       '<div class="acts" style="margin-top:0"><button class="btn sm" id="btn-export" data-act="exp">' + esc(t('io.export')) + '</button></div>' +
@@ -914,6 +955,7 @@ function applyTheme(){
   const th = S.set.theme;
   if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
   else document.documentElement.removeAttribute('data-theme');
+  document.documentElement.setAttribute('data-fs', S.set.fs || 'm');
 }
 
 /* ---------- modal ---------- */
@@ -1066,6 +1108,7 @@ document.addEventListener('change', e => {
     if (k === 'lang') S.set.lang = el.value === 'en' ? 'en' : 'zh';
     if (k === 'zh') S.set.zh = el.value === '1';
     if (k === 'theme') S.set.theme = el.value;
+    if (k === 'fs') S.set.fs = ['s', 'l'].includes(el.value) ? el.value : 'm';
     saveSet(); applyTheme(); render();
     const b = document.getElementById(el.id); if (b) b.focus();
   }
@@ -1104,6 +1147,7 @@ function boot(data){
   if (data && data.view === 'test' && S.ses) S.view = 'test';
   render();
   initCloud();
+  try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !inArtifact()) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 }
 try { const hot = window.claude && window.claude.hot; if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({view:S.view})); } catch (e) {}
 try {
