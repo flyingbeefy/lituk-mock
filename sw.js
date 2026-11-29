@@ -1,6 +1,6 @@
 /* Offline cache. App shell is network-first (so updates show at once), cached copy when offline.
    Google Fonts are cache-first. Everything else (cloud sync) is left to the network. */
-const V = '70f4b3aab1', CACHE = 'lituk-' + V;
+const V = 'c5c599cefb', CACHE = 'lituk-' + V;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

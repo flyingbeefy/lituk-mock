@@ -283,7 +283,7 @@ zh:{
  'mock.title':'模擬試卷', 'mock.desc':'按各章比例隨機抽 24 題，限時 45 分鐘，答對 18 題（75%）合格。抽題不會偏向錯題，用來判斷真實水平。',
  'weak.title':'弱項練習卷', 'weak.desc':'24 題當中約一半來自你答錯過的題目，其餘以未做過的題目為主。同樣限時 45 分鐘。',
  'weak.count':'目前有 {n} 題弱項題目。', 'weak.none':'暫時未有弱項題目，這份試卷會以未做過的題目為主。',
- 'today.title':'今日練習', 'today.go':'開始今日練習：{m}', 'today.w':'你有 {n} 題弱項題目，先練熟佢哋。', 'today.c':'第 {n} 章「{c}」預計正確率得 {p}%，未夠 80%，係目前最弱嘅一章。', 'today.cNew':'第 {n} 章「{c}」仲未有足夠紀錄，先做呢章。', 'today.m':'冇弱項題目，各章都達 80%，做一份模擬試卷檢查水平。',
+ 'today.title':'今日練習', 'today.go':'開始今日練習：{m}', 'today.w':'你有 {n} 題弱項題目，先練熟佢哋。', 'today.c':'第 {n} 章「{c}」預計正確率得 {p}%，未夠 80%，係目前最弱嘅一章。', 'today.cNew':'第 {n} 章「{c}」仲未做過，做吓呢章。', 'today.cFew':'第 {n} 章「{c}」紀錄未夠，再做多啲先準確。', 'today.first':'未有任何紀錄，先做一份模擬試卷睇吓自己水平。', 'today.m':'冇弱項題目，各章都達 80%，做一份模擬試卷檢查水平。',
  'lg.m':'已掌握', 'lg.x':'弱項', 'lg.s':'做過', 'lg.u':'未做過', 'set.fs':'字體大小', 'fs.s':'細', 'fs.m':'中', 'fs.l':'大',
  'chap.title':'分章練習', 'chap.desc':'每次從所選章節抽最多 24 題，不計時，優先抽弱項和未做過的題目。', 'chap.meta':'{n} 題 · 已做 {s} · 已掌握 {m}',
  'fb.label':'對答案方式', 'fb.e':'做完才看結果', 'fb.i':'每題即時對答案', 'start':'開始',
@@ -337,7 +337,7 @@ en:{
  'mock.title':'Mock exam', 'mock.desc':'24 questions drawn at random in proportion to each chapter, 45 minutes, 18 correct (75%) to pass. The draw is not tilted towards your mistakes, so it shows your real level.',
  'weak.title':'Weak-spot practice', 'weak.desc':'About half of the 24 questions come from ones you have got wrong; the rest are mostly questions you have not seen yet. Also 45 minutes.',
  'weak.count':'You currently have {n} weak-spot questions.', 'weak.none':'No weak-spot questions yet, so this paper will mostly use questions you have not seen.',
- 'today.title':'Today\'s practice', 'today.go':'Start today\'s practice: {m}', 'today.w':'You have {n} weak-spot questions. Work on those first.', 'today.c':'Chapter {n} "{c}" is at {p}% expected accuracy, below 80%, and is your weakest chapter.', 'today.cNew':'Chapter {n} "{c}" does not have enough answers yet. Start there.', 'today.m':'No weak spots and every chapter is at 80% or more. Take a mock exam to check your level.',
+ 'today.title':'Today\'s practice', 'today.go':'Start today\'s practice: {m}', 'today.w':'You have {n} weak-spot questions. Work on those first.', 'today.c':'Chapter {n} "{c}" is at {p}% expected accuracy, below 80%, and is your weakest chapter.', 'today.cNew':'You have not tried chapter {n} "{c}" yet. Try it now.', 'today.cFew':'Chapter {n} "{c}" needs more answers before accuracy is reliable.', 'today.first':'No results yet. Take a mock exam to see where you stand.', 'today.m':'No weak spots and every chapter is at 80% or more. Take a mock exam to check your level.',
  'lg.m':'Mastered', 'lg.x':'Weak', 'lg.s':'Attempted', 'lg.u':'Not attempted', 'set.fs':'Text size', 'fs.s':'Small', 'fs.m':'Medium', 'fs.l':'Large',
  'chap.title':'Chapter practice', 'chap.desc':'Up to 24 questions from one chapter, untimed, favouring weak spots and questions you have not seen.', 'chap.meta':'{n} questions · {s} attempted · {m} mastered',
  'fb.label':'Feedback', 'fb.e':'Results at the end', 'fb.i':'After each question', 'start':'Start',
@@ -610,13 +610,16 @@ function trendHTML(){
     '</svg><p class="muted small">' + esc(t('trend.pass', {n:m.length})) + '</p></section>';
 }
 function todayPick(){
+  if (!P.h.length && !Object.keys(P.s).length) return {kind:'m', ch:0, why:t('today.first')};
+  const fresh = [1, 2, 5, 3, 4].find(ch => !Q.some(q => q.ch === ch && P.s[q.id]));
+  if (fresh) return {kind:'c', ch:fresh, why:t('today.cNew', {n:fresh, c:chName(fresh)})};
   const wk = Q.filter(isWeak).length;
   if (wk) return {kind:'w', ch:0, why:t('today.w', {n:wk})};
   const A = chapterAnswers(), info = chapterModel(A).info;
   const low = [1, 2, 3, 4, 5].filter(ch => info[ch].est < TARGET).sort((a, b) => info[a].est - info[b].est || QUOTA[b] - QUOTA[a]);
   if (low.length) {
     const ch = low[0], I = info[ch];
-    return {kind:'c', ch, why:I.n ? t('today.c', {n:ch, c:chName(ch), p:pct(I.est)}) : t('today.cNew', {n:ch, c:chName(ch)})};
+    return {kind:'c', ch, why:I.n ? t('today.c', {n:ch, c:chName(ch), p:pct(I.est)}) : t('today.cFew', {n:ch, c:chName(ch)})};
   }
   return {kind:'m', ch:0, why:t('today.m')};
 }
